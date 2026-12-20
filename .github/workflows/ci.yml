@@ -1,0 +1,32 @@
+name: CI - Provision & Verify Architecture
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  provision-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose syntax
+        run: docker compose config --quiet
+
+      - name: Provision architecture from scratch
+        run: ./scripts/provision.sh
+
+      - name: Run automated integration tests
+        run: ./scripts/test.sh
+
+      - name: Dump container logs on failure
+        if: failure()
+        run: docker compose logs --no-color
+
+      - name: Tear down environment
+        if: always()
+        run: docker compose down -v --remove-orphans
