@@ -1,0 +1,13 @@
+{
+  "name": "apples-web-app",
+  "version": "1.0.0",
+  "description": "Hello World with Apples Web Application backed by MongoDB",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "mongodb": "^6.10.0"
+  }
+}
